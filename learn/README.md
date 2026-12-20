@@ -26,7 +26,7 @@ git mv backend-apis      02-node-apis
 git mv postgres          03-postgres
 git mv docker            04-docker-ci-testing
 git mv auth-security     05-auth-security
-git mv redis             06-performance
+git mv redis             06-performance-and-caching
 git mv react             07-react
 git mv nextjs            08-nextjs
 git mv realtime-queues   09-realtime-queues

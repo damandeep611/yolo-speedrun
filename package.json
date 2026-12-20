@@ -4,7 +4,6 @@
   "description": "Learning mega-repo: topics, projects, and a 90-day full-stack roadmap.",
   "scripts": {
     "index": "bun scripts/repo.ts index",
-    "day": "bun scripts/repo.ts day",
     "topic": "bun scripts/repo.ts topic",
     "project": "bun scripts/repo.ts project"
   }

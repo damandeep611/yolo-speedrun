@@ -6,8 +6,6 @@ My learning repo: full-stack, backend/infra, and AI applications. Everything I s
 **90-day roadmap:** `░░░░░░░░░░░░░░░░░░░░` 0/90 days
 
 **Now:** Week 1 — How the web actually works · Day 1 · [`learn/web-fundamentals/`](learn/web-fundamentals/)
-
-**Resume from:** [`log/day-01.md`](log/day-01.md)
 <!-- /AUTO:now -->
 
 ## Where does new work go?
@@ -16,7 +14,6 @@ My learning repo: full-stack, backend/infra, and AI applications. Everything I s
 |---|---|---|
 | Studying a concept or tool: notes, snippets, small demos | [`learn/<topic>/`](learn/) | `bun run topic <name>` |
 | A real app I'd run or deploy, **including every AI app/agent** | [`projects/<name>/`](projects/) | `bun run project <name>` |
-| Today's progress on the 90-day roadmap | [`log/day-NN.md`](log/) | `bun run day` |
 | Reusable AI stuff: skills, agent rules, prompts, scripts | [`ai-toolkit/`](ai-toolkit/) | — |
 | A link, video or paper worth keeping | [`resources/`](resources/) | — |
 
@@ -29,12 +26,7 @@ My learning repo: full-stack, backend/infra, and AI applications. Everything I s
 
 ## Daily loop
 
-```bash
-bun run day       # creates log/day-NN.md, prefilled with this week's topic
-# …work in the linked learn/<topic>/ folder, fill in the log…
-# tick the day in ROADMAP.md
-bun run index     # refreshes the progress and tables in this README
-```
+Work in this week's `learn/<topic>/` folder, tick the day in `ROADMAP.md`, then run `bun run index` to refresh this README.
 
 ## Topics
 
@@ -65,4 +57,3 @@ _No projects yet — `bun run project <name>`._
 
 - [ROADMAP.md](ROADMAP.md): the 13-week full-stack plan
 - [resources/](resources/): playlists and links
-- [_templates/](_templates/): templates for topic, project and day files

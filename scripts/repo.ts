@@ -3,9 +3,8 @@
  * Repo helper. Zero dependencies — runs with Bun.
  *
  *   bun run index            regenerate the auto sections of README.md
- *   bun run day [n]          create log/day-NN.md for the next (or given) roadmap day
- *   bun run topic <name>     create learn/<name>/ from the topic template
- *   bun run project <name>   create projects/<name>/ from the project template
+ *   bun run topic <name>     create learn/<name>/README.md
+ *   bun run project <name>   create projects/<name>/README.md
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -64,19 +63,10 @@ function lastUpdated(path: string): string {
   return r.stdout.toString().trim() || "uncommitted";
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
 const titleCase = (slug: string) => slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 const fill = (tpl: string, vars: Record<string, string>) =>
   tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? "");
 
-function logDays(): number[] {
-  if (!existsSync(p("log"))) return [];
-  return readdirSync(p("log"))
-    .map((f) => f.match(/^day-(\d+)\.md$/)?.[1])
-    .filter(Boolean)
-    .map(Number)
-    .sort((a, b) => a - b);
-}
 
 // ---------- index ----------
 
@@ -88,21 +78,14 @@ function sectionNow(): string {
   const week = weeks.find((w) => w.days.some((d) => d.n === next?.n));
   const filled = Math.round((done / all.length) * 20);
   const bar = "█".repeat(filled) + "░".repeat(20 - filled);
-  const logs = logDays();
-  const lastLog = logs.at(-1);
 
   const lines = [`**90-day roadmap:** \`${bar}\` ${done}/${all.length} days`, ""];
   if (week && next) {
     const topics = week.links.map((l) => `[\`${l}/\`](${l}/)`).join(" · ");
-    lines.push(`**Now:** Week ${week.n} — ${week.title} · Day ${next.n} · ${topics}`, "");
+    lines.push(`**Now:** Week ${week.n} — ${week.title} · Day ${next.n} · ${topics}`);
   } else {
-    lines.push("**Roadmap complete.** 🎉", "");
+    lines.push("**Roadmap complete.** 🎉");
   }
-  lines.push(
-    lastLog
-      ? `**Resume from:** [\`log/day-${pad(lastLog)}.md\`](log/day-${pad(lastLog)}.md)`
-      : "**Resume from:** no log yet — run `bun run day`",
-  );
   return lines.join("\n");
 }
 
@@ -153,27 +136,45 @@ function index() {
 
 // ---------- scaffolding ----------
 
-function day(arg?: string) {
-  const n = arg ? Number(arg) : (logDays().at(-1) ?? 0) + 1;
-  if (!Number.isInteger(n) || n < 1 || n > 90) throw new Error(`Day must be 1–90, got "${arg ?? n}".`);
-  const file = `log/day-${pad(n)}.md`;
-  if (existsSync(p(file))) return console.log(`${file} already exists.`);
+const TEMPLATES = {
+  topic: `---
+title: {{title}}
+tags: []
+status: planned
+roadmap: —
+---
 
-  const week = roadmap().find((w) => w.days.some((d) => d.n === n));
-  mkdirSync(p("log"), { recursive: true });
-  writeFileSync(
-    p(file),
-    fill(read("_templates/day.md"), {
-      day: String(n),
-      week: String(week?.n ?? "?"),
-      week_title: week?.title ?? "",
-      date: new Date().toISOString().slice(0, 10),
-      topic_link: (week?.links ?? []).map((l) => `[\`${l}/\`](../${l}/)`).join(" · "),
-    }),
-  );
-  console.log(`Created ${file}`);
-  index();
-}
+# {{title}}
+
+> One line: what this topic is and why I'm learning it.
+
+## Key takeaways
+
+-
+
+## Resources
+
+-
+`,
+  project: `---
+title: {{title}}
+description: One line about what it does.
+stack: []
+status: building
+---
+
+# {{title}}
+
+> What it does and why I built it.
+
+## Run it
+
+\`\`\`bash
+bun install
+bun dev
+\`\`\`
+`,
+};
 
 function scaffold(kind: "topic" | "project", name?: string) {
   if (!name || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
@@ -182,7 +183,7 @@ function scaffold(kind: "topic" | "project", name?: string) {
   const file = `${dir}/README.md`;
   if (existsSync(p(file))) return console.log(`${file} already exists.`);
   mkdirSync(p(dir), { recursive: true });
-  writeFileSync(p(file), fill(read(`_templates/${kind}.md`), { title: titleCase(name) }));
+  writeFileSync(p(file), fill(TEMPLATES[kind], { title: titleCase(name) }));
   console.log(`Created ${file}`);
   if (kind === "project")
     console.log("Tip: if a scaffolder (create-next-app, etc.) overwrites README.md, re-add the front-matter block.");
@@ -195,11 +196,10 @@ const [cmd, arg] = process.argv.slice(2);
 try {
   switch (cmd) {
     case "index": index(); break;
-    case "day": day(arg); break;
     case "topic": scaffold("topic", arg); break;
     case "project": scaffold("project", arg); break;
     default:
-      console.log("Commands: index | day [n] | topic <name> | project <name>");
+      console.log("Commands: index | topic <name> | project <name>");
       process.exit(cmd ? 1 : 0);
   }
 } catch (e) {

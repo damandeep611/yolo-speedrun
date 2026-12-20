@@ -3,7 +3,7 @@
 Started **2026-12-17**. 13 weeks, one theme per week. Topic notes and code live in `learn/<topic>/`
 so they outlive the roadmap; this file only tracks progress.
 
-**Daily loop:** `bun run day` → work in the linked topic folder → fill in the log → tick the day below → `bun run index`.
+**Daily loop:** work in the linked topic folder → tick the day below → `bun run index`.
 
 ## Week 1 — How the web actually works
 
