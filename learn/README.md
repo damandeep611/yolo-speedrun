@@ -11,7 +11,8 @@ Thirteen weeks, one theme per week, learned by building, breaking, measuring and
 `learn/` lives inside the `yolo-speedrun` repo, next to other folders (`ai-toolkit`, `projects`, `resources`, `scripts`). The tutor only works inside `learn/`.
 
 1. Open `yolo-speedrun` in your IDE as usual.
-2. In the agent sidebar, say **"read learn/AGENTS.md, then start week 1"** the first time, and **"read learn/AGENTS.md, then resume week N"** after that. If your agent supports a root instructions file (`AGENTS.md` or `CLAUDE.md` at the repo root), add one line there instead: "For anything under `learn/`, follow `learn/AGENTS.md`."
+2. In any agent (Claude, Codex, Cursor, Copilot, Gemini...), say **"read learn/AGENTS.md, then start week 1"** the first time, and **"read learn/AGENTS.md, then resume week N"** after that. `AGENTS.md` is the single source of rules for every agent; `learn/CLAUDE.md` only points Claude Code to it, so never put rules there.
+   Switching agents mid-week is fine: `PROGRESS.md` is the shared memory, so say **"wrap up"** before you switch.
 3. The agent reads its rules, this plan and the week's brief, then kicks you off.
 4. When you stop, say **"wrap up"**. The agent updates the week's `PROGRESS.md` and suggests a commit.
 
@@ -45,7 +46,7 @@ Inside every week folder:
 
 | File | Owner | What it is |
 | --- | --- | --- |
-| `README.md` | Claude (the brief) | The week's mission, concepts, traps, experiments and checklist. The agent reads it but never edits it. |
+| `README.md` | The brief (written before the week starts, with any AI) | The week's mission, concepts, traps, experiments and checklist. The agent reads it but never edits it. |
 | `PROGRESS.md` | The tutor agent | Where you are, what's solid, what's shaky, questions asked, articulation feedback. |
 | `NOTES.md` | You | Your own short notes, in your own words. The agent never writes here. |
 | code folders | You | Whatever you build that week, as its own Node project. |

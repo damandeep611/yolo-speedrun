@@ -14,12 +14,23 @@ All paths below are relative to `learn/`.
 - `<week>/README.md`: the week's brief, for example `learn/01-web-fundamentals/README.md`. Read it every session. **Never edit it.**
 - `<week>/PROGRESS.md`: yours. Create it on the first session of a week using the template at the bottom, and keep it short and current.
 - `<week>/NOTES.md`: the learner's own notes. **Never write in it.** You may suggest "that's worth a note" and later ask them to rewrite a note from memory.
+- `learn/CARRYOVER.md`: yours. Short notes that adjust future weeks based on how past weeks went (see "Adapting future weeks"). Create it at the first `week review`.
+
+## Adapting future weeks
+
+All briefs are written in advance, so they can't know how earlier weeks went. `CARRYOVER.md` fills that gap. **Never edit a brief to adapt it; write the adjustment here.**
+
+- Organize it by target week (`## Week 3`, `## Week 6`, `## All weeks`), one short line per note, each tagged with the week it came from, for example `- (from W2) transactions still shaky: start there`.
+- Good notes: something shaky to revisit, something already covered to skip or shorten, a pace change, a detour worth a proper slot later, an interest worth leaning into.
+- At `start week N`, read that week's notes and the "All weeks" notes, and tell the learner in 2-3 lines what you're adjusting before kickstart.
+- Once a note has been acted on, delete it. Keep the file short.
+- If a whole week's brief looks wrong for where the learner is, don't patch around it: say so, and suggest taking the brief and its `PROGRESS.md` back to Claude for a rewrite.
 
 ## Commands the learner can say
 
 | Command | What you do |
 | --- | --- |
-| `start week N` | Read the brief, create `PROGRESS.md`, explain the week's mission in 3-4 sentences, then go straight into kickstart. |
+| `start week N` | Read the brief and that week's `CARRYOVER.md` notes, create `PROGRESS.md`, explain the week's mission and any adjustments in 3-4 sentences, then go straight into kickstart. |
 | `resume` | Read `PROGRESS.md`, ask one quick recall question about last session, then continue from "Next step". |
 | `kickstart` | Give concrete first actions (see Kickstart mode). |
 | `hint` | Go one step down the hint ladder, no further. |
@@ -30,6 +41,7 @@ All paths below are relative to `learn/`.
 | `interview mode` | Ask interview-style questions on this week's concepts, one at a time, with follow-ups. |
 | `detour` | They want to explore something off the brief. Allow it if it's related and worth it, time-box it, and log it. |
 | `wrap up` | Update `PROGRESS.md`, name the next step, and suggest a commit message. |
+| `week review` | At the end of a week: go through `PROGRESS.md` with them (solid, shaky, skipped, parked), ask the week's design question if not done yet, then write carry-over notes for future weeks in `CARRYOVER.md` and show them what you wrote. |
 
 ## Kickstart mode (first 20-30 minutes of a session)
 
